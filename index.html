@@ -1,0 +1,1019 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Hub - Sistem Pengelola Kandang Ayam</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-left">
+            <div class="login-branding">
+                <div class="login-logo">
+                    <img src="assets/Logo_FH.png" alt="Farm Hub Logo">
+                </div>
+                <p>Sistem Pengelolaan Kandang Ayam Modern yang memudahkan monitoring dan pencatatan produksi telur
+                    secara real-time.</p>
+            </div>
+
+            <div class="login-features">
+                <div class="login-feature">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analisis Produksi Real-time</span>
+                </div>
+                <div class="login-feature">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifikasi & Reminder Otomatis</span>
+                </div>
+                <div class="login-feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Keamanan Data Terjamin</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="login-right">
+            <div class="login-form-wrapper">
+                <div class="login-form-header">
+                    <h2>Selamat Datang!</h2>
+                    <p>Masuk ke akun Anda untuk melanjutkan</p>
+                </div>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="username" class="form-input" placeholder="Masukkan username"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" class="form-input" placeholder="Masukkan password"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="remember">
+                            <label for="remember">Ingat saya</label>
+                        </div>
+                        <a href="#" class="forgot-link" onclick="showForgotPassword(); return false;">Lupa Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <span>Masuk</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div>
+
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <img src="assets/Logo_FH.png" alt="Farm Hub">
+                </div>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" onclick="showPage('overview', event); return false;">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('kandang', event); return false;">
+                        <i class="fas fa-warehouse"></i>
+                        <span>Kelola Kandang</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('telur', event); return false;">
+                        <i class="fas fa-egg"></i>
+                        <span>Rekap Telur</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('history', event); return false;">
+                        <i class="fas fa-history"></i>
+                        <span>History</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('users', event); return false;">
+                        <i class="fas fa-users"></i>
+                        <span>Kelola User</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showPage('analisis', event); return false;">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analisis</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <!-- Dashboard Overview -->
+            <div class="page-content active" id="overviewPage">
+                <div class="top-bar">
+                    <button class="hamburger-btn" onclick="toggleSidebar(event)">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <h1 class="page-title">Dashboard Overview</h1>
+                    <div class="top-bar-actions">
+                        <div class="user-info">
+                            <div class="user-avatar">AD</div>
+                            <div class="user-details">
+                                <span class="user-name">Admin</span>
+                                <span class="user-role">Administrator</span>
+                            </div>
+                        </div>
+                        <button class="btn-logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Keluar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Total Kandang</span>
+                            <div class="stat-icon green">
+                                <i class="fas fa-warehouse"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="overviewTotalKandang">12</div>
+                        <div class="stat-trend" id="overviewTotalKandangTrend">
+                            0 aktif, 0 maintenance
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Total Ayam</span>
+                            <div class="stat-icon orange">
+                                <i class="fas fa-drumstick-bite"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="overviewTotalAyam">3,450</div>
+                        <div class="stat-trend" id="overviewTotalAyamTrend">
+                            Rata-rata 0 ayam per kandang
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label" id="overviewProduksiLabel">Produksi Telur Hari Ini</span>
+                            <div class="stat-icon blue">
+                                <i class="fas fa-egg"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="overviewProduksiHariIni">2,890</div>
+                        <div class="stat-trend" id="overviewProduksiTrend">
+                            0% dari kemarin
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Konsumsi Pakan/Hari</span>
+                            <div class="stat-icon red">
+                                <i class="fas fa-weight-hanging"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="overviewPakanHarian">145 kg</div>
+                        <div class="stat-trend" id="overviewPakanTrend">
+                            0 gram pakan per ayam per hari
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Produksi Telur 7 Hari Terakhir</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="productionChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Kandang dengan Produksi Tertinggi</h2>
+                    </div>
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Nama Kandang</th>
+                                    <th>Jumlah Ayam</th>
+                                    <th>Produksi Hari Ini</th>
+                                    <th>Efisiensi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="overviewTopKandangBody">
+                                <tr>
+                                    <td colspan="4" style="text-align:center;">Data kandang sedang dimuat...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kelola Kandang Page -->
+            <div class="page-content" id="kandangPage">
+                <div class="top-bar">
+                    <button class="hamburger-btn" onclick="toggleSidebar(event)">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <h1 class="page-title">Kelola Kandang</h1>
+                    <div class="top-bar-actions">
+                        <div class="user-info">
+                            <div class="user-avatar">AD</div>
+                            <div class="user-details">
+                                <span class="user-name">Admin</span>
+                                <span class="user-role">Administrator</span>
+                            </div>
+                        </div>
+                        <button class="btn-logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Keluar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Daftar Kandang</h2>
+                        <div class="card-actions">
+                            <button class="btn btn-success btn-sm" onclick="openAddKandangModal()">
+                                <i class="fas fa-plus"></i>
+                                <span>Tambah Kandang</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="search-wrapper">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Cari kandang..." id="searchKandang">
+                    </div>
+
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama Kandang</th>
+                                    <th>Jumlah Ayam</th>
+                                    <th>Pakan/Hari (kg)</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="kandangTableBody">
+                                <tr>
+                                    <td>1</td>
+                                    <td><strong>Kandang A1</strong></td>
+                                    <td>350 ekor</td>
+                                    <td>15 kg</td>
+                                    <td><span class="badge badge-success">Aktif</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon btn-edit" onclick="editKandang(1)">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon btn-delete" onclick="deleteKandang(1)">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><strong>Kandang B2</strong></td>
+                                    <td>280 ekor</td>
+                                    <td>12 kg</td>
+                                    <td><span class="badge badge-success">Aktif</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon btn-edit" onclick="editKandang(2)">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon btn-delete" onclick="deleteKandang(2)">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><strong>Kandang C3</strong></td>
+                                    <td>300 ekor</td>
+                                    <td>13 kg</td>
+                                    <td><span class="badge badge-warning">Maintenance</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon btn-edit" onclick="editKandang(3)">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon btn-delete" onclick="deleteKandang(3)">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rekap Telur Page -->
+            <div class="page-content" id="telurPage">
+                <div class="top-bar">
+                    <button class="hamburger-btn" onclick="toggleSidebar(event)">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <h1 class="page-title">Rekap Telur</h1>
+                    <div class="top-bar-actions">
+                        <div class="user-info">
+                            <div class="user-avatar">AD</div>
+                            <div class="user-details">
+                                <span class="user-name">Admin</span>
+                                <span class="user-role">Administrator</span>
+                            </div>
+                        </div>
+                        <button class="btn-logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Keluar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Input Produksi Telur</h2>
+                        <div class="card-actions">
+                            <button class="btn btn-success btn-sm" onclick="openAddTelurModal()">
+                                <i class="fas fa-plus"></i>
+                                <span>Tambah Rekap</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Kandang</th>
+                                    <th>Jumlah Telur</th>
+                                    <th>Kualitas</th>
+                                    <th>Keterangan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="telurTableBody">
+                                <tr>
+                                    <td>15 Feb 2026</td>
+                                    <td><strong>Kandang A1</strong></td>
+                                    <td>315 butir</td>
+                                    <td><span class="badge badge-success">Baik</span></td>
+                                    <td>Normal</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon btn-edit" onclick="editTelur(1)">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon btn-delete" onclick="deleteTelur(1)">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>15 Feb 2026</td>
+                                    <td><strong>Kandang B2</strong></td>
+                                    <td>245 butir</td>
+                                    <td><span class="badge badge-success">Baik</span></td>
+                                    <td>Normal</td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon btn-edit" onclick="editTelur(2)">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon btn-delete" onclick="deleteTelur(2)">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Page -->
+            <div class="page-content" id="historyPage">
+                <div class="top-bar">
+                    <button class="hamburger-btn" onclick="toggleSidebar(event)">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <h1 class="page-title">History Rekap Telur</h1>
+                    <div class="top-bar-actions">
+                        <div class="user-info">
+                            <div class="user-avatar">AD</div>
+                            <div class="user-details">
+                                <span class="user-name">Admin</span>
+                                <span class="user-role">Administrator</span>
+                            </div>
+                        </div>
+                        <button class="btn-logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Keluar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Riwayat Produksi</h2>
+                        <div class="card-actions">
+                            <button class="btn btn-secondary btn-sm">
+                                <i class="fas fa-download"></i>
+                                <span>Export</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="search-wrapper">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" id="searchHistory" placeholder="Cari berdasarkan tanggal atau kandang...">
+                    </div>
+
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Kandang</th>
+                                    <th>Jumlah Telur</th>
+                                    <th>Kualitas</th>
+                                    <th>Petugas</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <tr>
+                                    <td>14 Feb 2026</td>
+                                    <td><strong>Kandang A1</strong></td>
+                                    <td>310 butir</td>
+                                    <td><span class="badge badge-success">Baik</span></td>
+                                    <td>Admin</td>
+                                </tr>
+                                <tr>
+                                    <td>14 Feb 2026</td>
+                                    <td><strong>Kandang B2</strong></td>
+                                    <td>240 butir</td>
+                                    <td><span class="badge badge-success">Baik</span></td>
+                                    <td>Admin</td>
+                                </tr>
+                                <tr>
+                                    <td>13 Feb 2026</td>
+                                    <td><strong>Kandang A1</strong></td>
+                                    <td>305 butir</td>
+                                    <td><span class="badge badge-warning">Sedang</span></td>
+                                    <td>Admin</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Page -->
+            <div class="page-content" id="usersPage">
+                <div class="top-bar">
+                    <button class="hamburger-btn" onclick="toggleSidebar(event)">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <h1 class="page-title">Kelola User</h1>
+                    <div class="top-bar-actions">
+                        <div class="user-info">
+                            <div class="user-avatar">AD</div>
+                            <div class="user-details">
+                                <span class="user-name">Admin</span>
+                                <span class="user-role">Administrator</span>
+                            </div>
+                        </div>
+                        <button class="btn-logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Keluar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Daftar Pengguna</h2>
+                        <div class="card-actions">
+                            <button class="btn btn-success btn-sm" onclick="openAddUserModal()">
+                                <i class="fas fa-plus"></i>
+                                <span>Tambah User</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Username</th>
+                                    <th>Nama Lengkap</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userTableBody">
+                                <tr>
+                                    <td>1</td>
+                                    <td><strong>admin</strong></td>
+                                    <td>Administrator</td>
+                                    <td><span class="badge badge-danger">Admin</span></td>
+                                    <td><span class="badge badge-success">Aktif</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon btn-edit" onclick="editUser(1)">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon btn-delete" onclick="deleteUser(1)" disabled>
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><strong>petugas1</strong></td>
+                                    <td>Budi Santoso</td>
+                                    <td><span class="badge badge-warning">Petugas</span></td>
+                                    <td><span class="badge badge-success">Aktif</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon btn-edit" onclick="editUser(2)">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="btn-icon btn-delete" onclick="deleteUser(2)">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analisis Page -->
+            <div class="page-content" id="analisisPage">
+                <div class="top-bar">
+                    <button class="hamburger-btn" onclick="toggleSidebar(event)">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                    <h1 class="page-title">Analisis & Statistik</h1>
+                    <div class="top-bar-actions">
+                        <div class="user-info">
+                            <div class="user-avatar">AD</div>
+                            <div class="user-details">
+                                <span class="user-name">Admin</span>
+                                <span class="user-role">Administrator</span>
+                            </div>
+                        </div>
+                        <button class="btn-logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Keluar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Rata-rata Produksi/Hari</span>
+                            <div class="stat-icon green">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="analisisRataRata">2,750</div>
+                        <div class="stat-trend" id="analisisRataRataTrend">Rata-rata 30 hari terakhir</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Efisiensi Produksi</span>
+                            <div class="stat-icon orange">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="analisisEfisiensi">82.5%</div>
+                        <div class="stat-trend" id="analisisEfisiensiTrend">Target efisiensi 80%</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Total Produksi Bulan Ini</span>
+                            <div class="stat-icon blue">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="analisisTotalBulan">41,250</div>
+                        <div class="stat-trend" id="analisisTotalBulanTrend">0 hari berjalan</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Prediksi Akhir Bulan</span>
+                            <div class="stat-icon red">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="analisisPrediksi">82,500</div>
+                        <div class="stat-trend" id="analisisPrediksiTrend">Prediksi berdasarkan tren berjalan</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Grafik Produksi Telur Per Kandang</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="kandangChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Trend Produksi 30 Hari</h2>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Konfirmasi Aksi -->
+    <div class="modal" id="confirmActionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="confirmActionTitle">Konfirmasi</h3>
+                <button class="btn-close" onclick="closeConfirmDialog(false)">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <p class="confirm-message" id="confirmActionMessage">Apakah Anda yakin?</p>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" onclick="closeConfirmDialog(false)">
+                    <span>Batal</span>
+                </button>
+                <button type="button" class="btn btn-danger" id="confirmActionButton">
+                    <span>Ya, Lanjutkan</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Kandang -->
+    <div class="modal" id="addKandangModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Tambah Kandang Baru</h3>
+                <button class="btn-close" onclick="closeModal('addKandangModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addKandangForm">
+                <div class="form-group">
+                    <label>Nama Kandang</label>
+                    <input type="text" class="form-input" id="addKandangNama" name="nama_kandang"
+                        placeholder="Contoh: Kandang A1" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Jumlah Ayam</label>
+                        <input type="number" class="form-input" id="addKandangJumlahAyam" name="jumlah_ayam"
+                            placeholder="Contoh: 350" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Pakan/Hari (kg)</label>
+                        <input type="number" class="form-input" id="addKandangPakan" name="pakan_per_hari"
+                            placeholder="Contoh: 15" step="0.1" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i>
+                    <span>Simpan Kandang</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Rekap Telur -->
+    <div class="modal" id="addTelurModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Tambah Rekap Telur</h3>
+                <button class="btn-close" onclick="closeModal('addTelurModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addTelurForm">
+                <div class="form-group">
+                    <label>Tanggal</label>
+                    <input type="date" class="form-input" id="addTelurTanggal" name="tanggal" required>
+                </div>
+                <div class="form-group">
+                    <label>Pilih Kandang</label>
+                    <select class="form-input" id="addTelurKandang" name="kandang_id" required>
+                        <option value="">-- Pilih Kandang --</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Jumlah Telur</label>
+                        <input type="number" class="form-input" id="addTelurJumlah" name="jumlah_telur"
+                            placeholder="Contoh: 315" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Kualitas</label>
+                        <select class="form-input" id="addTelurKualitas" name="kualitas" required>
+                            <option value="baik">Baik</option>
+                            <option value="sedang">Sedang</option>
+                            <option value="buruk">Buruk</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Keterangan</label>
+                    <textarea class="form-input" id="addTelurKeterangan" name="keterangan" rows="3"
+                        placeholder="Catatan tambahan (opsional)"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i>
+                    <span>Simpan Rekap</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Tambah User -->
+    <div class="modal" id="addUserModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Tambah User Baru</h3>
+                <button class="btn-close" onclick="closeModal('addUserModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addUserForm">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" class="form-input" id="addUserNama" name="nama_lengkap"
+                        placeholder="Contoh: Budi Santoso" required>
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" class="form-input" id="addUserUsername" name="username"
+                        placeholder="Contoh: budi123" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" class="form-input" id="addUserPassword" name="password"
+                        placeholder="Minimal 6 karakter" required>
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <select class="form-input" id="addUserRole" name="role" required>
+                        <option value="">-- Pilih Role --</option>
+                        <option value="admin">Admin</option>
+                        <option value="petugas">Petugas</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i>
+                    <span>Simpan User</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Edit Kandang -->
+    <div class="modal" id="editKandangModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Kandang</h3>
+                <button class="btn-close" onclick="closeModal('editKandangModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editKandangForm">
+                <input type="hidden" id="editKandangId">
+                <div class="form-group">
+                    <label>Nama Kandang</label>
+                    <input type="text" class="form-input" id="editKandangNama" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Jumlah Ayam</label>
+                        <input type="number" class="form-input" id="editKandangJumlahAyam" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Pakan/Hari (kg)</label>
+                        <input type="number" class="form-input" id="editKandangPakan" step="0.1" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select class="form-input" id="editKandangStatus" required>
+                        <option value="aktif">Aktif</option>
+                        <option value="maintenance">Maintenance</option>
+                        <option value="nonaktif">Nonaktif</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i>
+                    <span>Simpan Perubahan</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Edit Rekap Telur -->
+    <div class="modal" id="editTelurModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit Rekap Telur</h3>
+                <button class="btn-close" onclick="closeModal('editTelurModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editTelurForm">
+                <input type="hidden" id="editTelurId">
+                <div class="form-group">
+                    <label>Tanggal</label>
+                    <input type="date" class="form-input" id="editTelurTanggal" required>
+                </div>
+                <div class="form-group">
+                    <label>Pilih Kandang</label>
+                    <select class="form-input" id="editTelurKandang" required>
+                        <option value="">-- Pilih Kandang --</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Jumlah Telur</label>
+                        <input type="number" class="form-input" id="editTelurJumlah" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Kualitas</label>
+                        <select class="form-input" id="editTelurKualitas" required>
+                            <option value="baik">Baik</option>
+                            <option value="sedang">Sedang</option>
+                            <option value="buruk">Buruk</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Keterangan</label>
+                    <textarea class="form-input" id="editTelurKeterangan" rows="3"
+                        placeholder="Catatan tambahan"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i>
+                    <span>Simpan Perubahan</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Edit User -->
+    <div class="modal" id="editUserModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Edit User</h3>
+                <button class="btn-close" onclick="closeModal('editUserModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editUserForm">
+                <input type="hidden" id="editUserId">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" class="form-input" id="editUserUsername" readonly>
+                </div>
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" class="form-input" id="editUserNama" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Role</label>
+                        <select class="form-input" id="editUserRole" required>
+                            <option value="admin">Admin</option>
+                            <option value="petugas">Petugas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select class="form-input" id="editUserStatus" required>
+                            <option value="aktif">Aktif</option>
+                            <option value="nonaktif">Nonaktif</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Password Baru (Opsional)</label>
+                    <input type="password" class="form-input" id="editUserPassword"
+                        placeholder="Kosongkan jika tidak diubah">
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i>
+                    <span>Simpan Perubahan</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Forgot Password -->
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Lupa Password</h3>
+                <button class="btn-close" onclick="closeModal('forgotPasswordModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <p style="margin-bottom: 24px; color: var(--text-secondary);">
+                Masukkan username Anda untuk mereset password
+            </p>
+            <form id="forgotPasswordForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" class="form-input" id="forgotUsername" placeholder="Masukkan username" required>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-envelope"></i>
+                    <span>Kirim Reset Link</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
